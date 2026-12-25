@@ -3,199 +3,232 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="A layout example that shows off a responsive product landing page.">
-    <link href="favicon.png" rel="shortcut icon" type="image/x-icon" />
-    <meta name="theme-color" content="#33373C">
-    <title>Crypto Notepad</title>
-    <link rel="stylesheet" href="https://unpkg.com/purecss@1.0.0/build/pure-min.css" integrity="sha384-" crossorigin="anonymous">
-    <!--[if lte IE 8]>
-  	<link rel="stylesheet" href="https://unpkg.com/purecss@1.0.0/build/grids-responsive-old-ie-min.css">
-  	<![endif]-->
-    <!--[if gt IE 8]><!-->
-    <link rel="stylesheet" href="https://unpkg.com/purecss@1.0.0/build/grids-responsive-min.css">
-    <!--<![endif]-->
-    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.css">
-    <!--[if lte IE 8]>
-  	<link rel="stylesheet" href="css/marketing-old-ie.css">
-  	<![endif]-->
-    <!--[if gt IE 8]><!-->
-  	<link rel="stylesheet" href="css/marketing.css">
-    <!--<![endif]-->
-    <link rel="stylesheet" href="css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Crypto Notepad – simple encrypted notepad for Windows</title>
+    <meta name="description" content="Free and open source notepad for Windows that saves your notes encrypted with a password. AES-256, no installation, no ads.">
+    <link rel="canonical" href="https://crypto-notepad.github.io/">
+    <link rel="icon" href="/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="theme-color" content="#1f5fd6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#143f91" media="(prefers-color-scheme: dark)">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Crypto Notepad">
+    <meta property="og:title" content="Crypto Notepad – simple encrypted notepad for Windows">
+    <meta property="og:description" content="Looks like the classic Windows Notepad, but saves your files encrypted with a password. Free and open source.">
+    <meta property="og:url" content="https://crypto-notepad.github.io/">
+    <meta property="og:image" content="https://crypto-notepad.github.io/img/social.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Crypto Notepad window with a note">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/device.js"></script>
+    <script src="/js/main.js" defer></script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Crypto Notepad",
+        "description": "Simple notepad for Windows that saves files encrypted with a password.",
+        "url": "https://crypto-notepad.github.io/",
+        "image": "https://crypto-notepad.github.io/img/app_icon.png",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Windows 7 SP1 or later",
+        "license": "https://github.com/Crypto-Notepad/Crypto-Notepad/blob/master/LICENSE",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    }
+    </script>
 </head>
 
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const owner = 'Crypto-Notepad';
-        const repo = 'Crypto-Notepad';
-        const storageKey = 'crypto-notepad-downloads';
-        const downloadsElement = document.getElementById('downloads');
-
-        const updateDom = (count) => {
-            if (!downloadsElement) {
-                return;
-            }
-            downloadsElement.textContent = `Total downloads: ${count}`;
-        };
-
-        const readCache = () => {
-            if (!window.localStorage) {
-                return null;
-            }
-            try {
-                const cached = localStorage.getItem(storageKey);
-                if (!cached) {
-                    return null;
-                }
-                const parsed = JSON.parse(cached);
-                if (typeof parsed.count === 'number') {
-                    return parsed;
-                }
-            } catch (error) {
-                console.warn('Failed to read download cache', error);
-            }
-            return null;
-        };
-
-        const writeCache = (count) => {
-            if (!window.localStorage) {
-                return;
-            }
-            try {
-                localStorage.setItem(storageKey, JSON.stringify({ count, timestamp: Date.now() }));
-            } catch (error) {
-                console.warn('Failed to write download cache', error);
-            }
-        };
-
-        const cached = readCache();
-        if (cached) {
-            updateDom(cached.count);
-        }
-
-        const xhr = new XMLHttpRequest();
-        xhr.addEventListener('load', function () {
-            try {
-                const releases = JSON.parse(this.responseText);
-                let count = 0;
-                for (let i = 0; i < releases.length; ++i) {
-                    for (let j = 0; j < releases[i].assets.length; ++j) {
-                        count += releases[i].assets[j].download_count;
-                    }
-                }
-                if (!cached || cached.count !== count) {
-                    updateDom(count);
-                    writeCache(count);
-                }
-            } catch (error) {
-                console.error('Failed to parse download count', error);
-            }
-        });
-        xhr.addEventListener('error', function (error) {
-            console.error('Failed to fetch download count', error);
-        });
-        xhr.open('GET', 'https://api.github.com/repos/' + owner + '/' + repo + '/releases');
-        xhr.send();
-    });
-</script>
-
 <body>
-    <div class="content">
-        <div class="pure-g">
-            <div class="pure-u-5-5 is-center content-width">
-                <img alt="Main image" class="pure-img-responsive main-image" src="img/main.gif">
+    <a class="skip" href="#main">Skip to content</a>
+
+    <div class="hero">
+        <header class="wrap top">
+            <a class="brand" href="/"><img src="/img/icon-96.png" width="32" height="32" alt="">Crypto Notepad</a>
+            <nav aria-label="Main">
+                <a class="wide" href="#security">Security</a>
+                <a class="wide" href="#features">Features</a>
+                <a href="#faq">FAQ</a>
+                <a href="https://github.com/Crypto-Notepad/Crypto-Notepad/wiki/Documentation">Docs</a>
+                <a class="wide" href="https://github.com/Crypto-Notepad/Crypto-Notepad">GitHub</a>
+            </nav>
+        </header>
+
+        <main id="main" class="wrap intro">
+            <div class="pitch">
+                <h1>A simple notepad that keeps your notes encrypted</h1>
+                <p>Looks like the classic Windows Notepad, but saves your files encrypted with a password. Free, open source, no installation.</p>
+                <div class="actions for-pc">
+                    <a class="button" href="https://github.com/Crypto-Notepad/Crypto-Notepad/releases/latest/download/Crypto.Notepad.zip">Download for Windows</a>
+                    <a class="button quiet" href="https://github.com/Crypto-Notepad/Crypto-Notepad">View on GitHub</a>
+                </div>
+                <div class="actions for-phone">
+                    <a class="button send" href="mailto:?subject=Crypto%20Notepad&amp;body=https%3A%2F%2Fcrypto-notepad.github.io%2F">Send link to your PC</a>
+                    <p class="hint">Crypto Notepad works only on Windows. Send yourself the link and open it on your computer.</p>
+                    <a class="button quiet" href="https://github.com/Crypto-Notepad/Crypto-Notepad">View on GitHub</a>
+                </div>
+                <ul class="facts">
+                    <li hidden><a id="version" href="https://github.com/Crypto-Notepad/Crypto-Notepad/releases/latest"></a></li>
+                    <li hidden><span id="size"></span></li>
+                    <li>Windows 7 SP1 or later</li>
+                    <li hidden><span id="downloads"></span></li>
+                </ul>
             </div>
-        </div>
+            <img class="shot" src="/img/app-main.webp" width="1090" height="717" fetchpriority="high" alt="Crypto Notepad window with an opened encrypted note">
+        </main>
     </div>
-    <div class="pure-g">
-        <div class="pure-u-5-5 is-center content-width download-cta">
-            <a class="pure-button button-success" href="https://github.com/Crypto-Notepad/Crypto-Notepad/releases/latest/download/Crypto.Notepad.zip">Download for Windows</a>
-            <small id="downloads" class="download-count"></small>
-        </div>
-    </div>
-    <div class="content">
-        <h3 class="content-head is-center content-margin">About</h3>
-        <hr>
-        <div class="pure-g">
-            <div class="pure-u-5-5 is-center content-width">
-                <p>
-                    It is often necessary to protect important notes in order to prevent them from being accessed by others, but text editors that offer encryption features are sometimes too complex
-                    for users who just want a secure Notepad alternative. Crypto Notepad stands out through its relatively simple design, as it looks very similar to the standard Windows Notepad. It
-                    offers a few extra features, such as encryption and a customizable UI, but it remains lightweight and very easy to use.
-                </p>
+
+    <section id="security" class="dark">
+        <div class="wrap">
+            <h2>Is it secure?</h2>
+            <div class="compare">
+                <div>
+                    <h3>What you see</h3>
+                    <pre class="note">Cabin weekend
+
+Door code: 4071
+Wi-Fi: PineCabin / maple-river-42
+Host: Anna, arrives on Friday at 18:00
+
+To bring
+- Board games
+- Coffee and tea
+- Warm socks
+
+Map: https://example.com/cabin</pre>
+                </div>
+                <div>
+                    <h3>What is saved in the file</h3>
+                    <pre class="cipher">CNP2:AAAAAQADAAAABAAAAOmRUCb1Qp+DK3rjUfHFUFzGSM0KhkB1ifCpGePfZQdsXy+KGPoUFcfkAhdIL+R3n8RaQ3tssuoNjd9xtoJUTgm6WCHp4/AOL9NznkM5gQbYLCFN+xz+bizgWTgd+fcWQ9ekd+VWk4Bxubx0WwzC6EM1+ps04/A7W9jTOUzYu1pqVSqo+PiEdnJxhPR/J+IItcPTuZAVonC+jZinsYsnutwiAhSfeAv8OUHp5iTHTXxMymWBZFb/4gsVDpNNeqAiGkAyUAiyIF8SxHUsn944MMe/Neo3Ht9YsfP2HGP2E40YHKlIPA/e+lcO+hg2jnDrHZBPvIBT16rpiGd1IiPAf0X3YbM7+5g4ueyKlol0Wg8c6RuoR/fZp6D0XWTm4YuqvoCnfY+QdH44l5ztz0XP7gk=</pre>
+                </div>
             </div>
-        </div>
-    </div>
-    <div class="content">
-        <h3 class="content-head is-center">Features</h3>
-        <hr>
-        <div class="pure-g content-width">
-            <div class="l-box pure-u-1 pure-u-md-1-2 pure-u-lg-1-2">
-                <h4>
-                    <i class="fa fa-lock"></i>
-                    Secure
-                </h4>
-                <p>
-                    Crypto Notepad allows you to create secure notes using AES algorithms, able to customize different parameters of the encryption, such as: hash algorithm, key size, password
-                    iterations.
-                </p>
-            </div>
-            <div class="l-box pure-u-1 pure-u-md-1-2 pure-u-lg-1-2">
-                <h4>
-                    <i class="fa fa-th-large"></i>
-                    Multifunctional
-                </h4>
-                <p>
-                    Crypto Notepad, besides the main features of the default Windows Notepad, also supports drag and drop, url detection, associate own file type with application, integrate with
-                    windows context menu.
-                </p>
-            </div>
-            <div class="l-box pure-u-1 pure-u-md-1-2 pure-u-lg-1-2">
-                <h4>
-                    <i class="fa fa-usd"></i>
-                    Free
-                </h4>
-                <p>
-                    Crypto Notepad is an open source project. It will always remain free and ad-free. If you're asked to pay for "full version" or "ad removal", most probably it's a scam.
-                </p>
-            </div>
-            <div class="l-box pure-u-1 pure-u-md-1-2 pure-u-lg-1-2">
-                <h4>
-                    <i class="fa fa-usb"></i>
-                    Portable
-                </h4>
-                <p>
-                    Crypto Notepad can be run from any location without being installed on your PC beforehand. For example, you can place it on a portable storage device and use it to create secure
-                    notes on the go.
-                </p>
-            </div>
-        </div>
-    </div>
-    <div class="content">
-        <h3 class="content-head is-center">Support the project</h3>
-        <hr>
-        <div class="pure-g">
-            <div class="pure-u-5-5 is-center content-width">
-                <div class="donate">
-                    <div class="help-content">
-                        <p>
-                            If you are a developer, and want to help improve Crypto Notepad, please visit the contributing <a
-                                href="https://github.com/Sigmanor/Crypto-Notepad/blob/master/CONTRIBUTING.md" target="_blank">guide</a>. Also you can <a
-                                href="https://github.com/Crypto-Notepad/Crypto-Notepad/wiki/Support-the-project" target="_blank">donate</a> any amount for the development of the
-                            project. Any support is greatly appreciated. Thank you!
-                        </p>
-                    </div>
+            <div class="points">
+                <div>
+                    <h3>Hard to guess</h3>
+                    <p>The key is made from your password with Argon2id, which makes every guess slow. A long password still matters.</p>
+                </div>
+                <div>
+                    <h3>Changes are detected</h3>
+                    <p>If the file was damaged or changed by someone, the app tells you instead of showing broken text.</p>
+                </div>
+                <div>
+                    <h3>Anyone can check it</h3>
+                    <p>The <a href="https://github.com/Crypto-Notepad/Crypto-Notepad">source code</a> is open, so you don't have to take our word for it.</p>
+                </div>
+                <div>
+                    <h3>What it can't do</h3>
+                    <p>It can't recover a forgotten password, and it can't protect an open note from malware on your computer.</p>
                 </div>
             </div>
         </div>
-    </div>
-    <div class="footer l-box is-center">
-        <hr>
-        <span class="white-ahref"> Created with ❤️ by <a href="https://sigmanor.github.io/links" target="_blank">sigmanor</a>
-        </span>
-    </div>
-    </div>
+    </section>
+
+    <section id="features" class="wrap">
+        <h2>Everything you need for private notes</h2>
+        <ul class="features">
+            <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="1.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5M12 14.5v2.5"/></svg>
+                <h3>Strong encryption</h3>
+                <p>Files are encrypted with AES-256. There is nothing to configure, you only need a password.</p>
+            </li>
+            <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4.5 4.5v12.5H6zM14 3.5V8h4.5"/><path d="M9.5 15.5h5.5M13 15.5v2"/><circle cx="9.5" cy="15.5" r="1.6"/></svg>
+                <h3>Key file</h3>
+                <p>Add any file, for example a photo, as a second key. Without it the password is not enough.</p>
+            </li>
+            <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg>
+                <h3>Auto lock</h3>
+                <p>The note can be locked when you minimize the window or switch to another app for a while.</p>
+            </li>
+            <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="9" rx="1.5"/><path d="M7.5 10.5v3M6.2 11.3l2.6 1.4M8.8 11.3l-2.6 1.4M13 10.5v3M11.7 11.3l2.6 1.4M14.3 11.3l-2.6 1.4M16.5 14h1.5"/></svg>
+                <h3>Password generator</h3>
+                <p>Create a strong password right in the window where you enter it.</p>
+            </li>
+            <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="9" width="10" height="11.5" rx="1.5"/><path d="M9 9V3.5h6V9M11 6h.01M13 6h.01"/></svg>
+                <h3>Portable</h3>
+                <p>The app keeps its settings in its own folder, so you can carry it on a USB drive together with your notes.</p>
+            </li>
+            <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7.5 4 12l4.5 4.5M15.5 7.5 20 12l-4.5 4.5M13.5 5l-3 14"/></svg>
+                <h3>Open source</h3>
+                <p>The code is on GitHub under the MIT license. If someone asks you to pay for the app, it's a scam.</p>
+            </li>
+        </ul>
+    </section>
+
+    <section class="tint">
+        <div class="wrap">
+            <h2>A closer look</h2>
+            <div class="gallery">
+                <figure>
+                    <div><img loading="lazy" src="/img/app-new-password.webp" width="514" height="330" alt="Window for setting a password, with the password confirmation and an optional key file"></div>
+                    <figcaption>Set a password, and a key file if you want one</figcaption>
+                </figure>
+                <figure>
+                    <div><img loading="lazy" src="/img/app-locked.webp" width="845" height="507" alt="Locked file, the text is hidden until the password is entered"></div>
+                    <figcaption>Lock the note with Ctrl+L when you step away</figcaption>
+                </figure>
+                <figure>
+                    <div><img loading="lazy" src="/img/app-generator.webp" width="520" height="652" alt="Password generator with a list of random passwords"></div>
+                    <figcaption>Generate a password that is hard to guess</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="wrap split">
+        <h2>Questions and answers</h2>
+        <div class="faq">
+            <details>
+                <summary>Where are my notes stored?</summary>
+                <p>Only on your computer, in the files you save. There is no account and no cloud, and the app uses the internet only for its own updates. If you keep your notes in Dropbox or OneDrive, they get there already encrypted.</p>
+            </details>
+            <details>
+                <summary>What if I forget my password?</summary>
+                <p>The note can't be opened without it, and nobody can recover it, including the developer. The same goes for a lost or changed key file. Keep the password in a safe place, for example in a password manager, and make a copy of the key file.</p>
+            </details>
+            <details>
+                <summary>Why does Windows show a warning when I run it?</summary>
+                <p>The app has no paid digital signature, so Windows doesn't know who made it. If you downloaded it from this website or from <a href="https://github.com/Crypto-Notepad/Crypto-Notepad/releases/latest">GitHub</a>, click <b>More info</b>, then <b>Run anyway</b>.</p>
+            </details>
+            <details>
+                <summary>What do I need to run it?</summary>
+                <p>Windows 7 SP1 or later and .NET Framework 4.8, which is already included in Windows 11 and in recent versions of Windows 10. Unzip the archive to any folder and run <b>Crypto Notepad.exe</b>. There is no version for macOS, Linux or phones.</p>
+            </details>
+            <details>
+                <summary>Can I add pictures or format the text?</summary>
+                <p>No, notes are plain text only, like in the classic Notepad.</p>
+            </details>
+        </div>
+    </section>
+
+    <section class="blue">
+        <div class="wrap">
+            <h2>Keep your next note private</h2>
+            <div class="actions for-pc">
+                <a class="button" href="https://github.com/Crypto-Notepad/Crypto-Notepad/releases/latest/download/Crypto.Notepad.zip">Download for Windows</a>
+            </div>
+            <div class="actions for-phone">
+                <a class="button send" href="mailto:?subject=Crypto%20Notepad&amp;body=https%3A%2F%2Fcrypto-notepad.github.io%2F">Send link to your PC</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="wrap">
+            <p>Crypto Notepad is free. If you like it, you can <a href="https://github.com/Crypto-Notepad/Crypto-Notepad/wiki/Support-the-project">donate</a> or <a href="https://github.com/Crypto-Notepad/Crypto-Notepad/blob/master/CONTRIBUTING.md">help with the code</a>.</p>
+            <ul>
+                <li><a href="https://github.com/Crypto-Notepad/Crypto-Notepad/wiki/Release-Notes">Release notes</a></li>
+                <li><a href="https://github.com/Crypto-Notepad/Crypto-Notepad/issues">Report a problem</a></li>
+                <li><a href="https://github.com/Crypto-Notepad/Crypto-Notepad/blob/master/LICENSE">MIT license</a></li>
+                <li>Made by <a href="https://sigmanor.net/links/">sigmanor</a></li>
+            </ul>
+        </div>
+    </footer>
 </body>
 
 </html>
