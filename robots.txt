@@ -1,2 +1,4 @@
 User-agent: *
-Host: www.sigmanor.pp.ua
+Allow: /
+
+Sitemap: https://crypto-notepad.github.io/sitemap.xml
