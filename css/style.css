@@ -295,6 +295,12 @@ nav a:hover {
 .blue {
     background: var(--blue);
     color: #fff;
+    text-align: center;
+}
+
+.blue .actions,
+footer ul {
+    justify-content: center;
 }
 
 .blue h2 {
@@ -469,6 +475,7 @@ footer {
     border-top: 1px solid var(--line);
     color: var(--soft);
     font-size: .97rem;
+    text-align: center;
 }
 
 footer ul {
