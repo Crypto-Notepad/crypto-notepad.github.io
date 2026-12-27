@@ -338,27 +338,107 @@ figcaption {
     background: var(--tint);
 }
 
-.gallery {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 32px;
+.carousel {
+    position: relative;
 }
 
-.gallery div {
+.slides {
+    display: flex;
+    gap: 32px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    /* The shadows of the pictures must not be cut */
+    margin-block: -24px;
+    padding-block: 24px;
+}
+
+.slides::-webkit-scrollbar {
+    display: none;
+}
+
+.slides figure {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+}
+
+.slides div {
     display: grid;
     place-items: center;
-    height: 300px;
+    height: 470px;
 }
 
-.gallery img {
+.slides img {
     width: auto;
-    max-height: 300px;
+    max-width: min(100%, 760px);
+    max-height: 470px;
     border-radius: 6px;
     box-shadow: 0 6px 22px rgb(10 30 80 / .22);
 }
 
-.gallery img[width="514"] {
-    max-width: min(100%, 300px);
+.carousel button {
+    padding: 0;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+}
+
+.previous,
+.next {
+    position: absolute;
+    top: 211px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--page);
+    box-shadow: 0 2px 10px rgb(10 30 80 / .2);
+}
+
+.previous {
+    left: 0;
+}
+
+.next {
+    right: 0;
+}
+
+.carousel button:disabled {
+    opacity: .35;
+    cursor: default;
+}
+
+.previous svg,
+.next svg {
+    display: block;
+    width: 24px;
+    margin: auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+}
+
+.dots {
+    display: flex;
+    justify-content: center;
+    margin-top: 14px;
+}
+
+/* Easy to hit with a finger, only the middle is visible */
+.dots button {
+    width: 22px;
+    height: 28px;
+    background: radial-gradient(circle, var(--soft) 4px, transparent 5px);
+    opacity: .4;
+}
+
+.dots button[aria-current] {
+    background: radial-gradient(circle, var(--link) 5px, transparent 6px);
+    opacity: 1;
+}
+
+[hidden] {
+    display: none !important;
 }
 
 figcaption {
@@ -528,19 +608,22 @@ footer li a {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .gallery,
     .compare,
     .split {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .gallery div {
-        height: auto;
+    .slides div {
+        height: min(470px, 108vw);
     }
 
-    .gallery img {
-        max-width: min(100%, 440px);
-        max-height: 420px;
+    .slides img {
+        max-height: min(470px, 108vw);
+    }
+
+    .previous,
+    .next {
+        display: none;
     }
 }
 

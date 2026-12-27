@@ -21,9 +21,9 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Crypto Notepad window with a note">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="/css/style.css?v=3">
+    <link rel="stylesheet" href="/css/style.css?v=4">
     <script src="/js/device.js?v=3"></script>
-    <script src="/js/main.js?v=3" defer></script>
+    <script src="/js/main.js?v=4" defer></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -163,19 +163,68 @@ Map: https://example.com/cabin</pre>
     <section class="tint">
         <div class="wrap">
             <h2>A closer look</h2>
-            <div class="gallery">
-                <figure>
-                    <div><img loading="lazy" src="/img/app-new-password.webp" width="516" height="330" alt="Window for setting a password, with the password confirmation and an optional key file"></div>
-                    <figcaption>Set a password, and a key file if you want one</figcaption>
-                </figure>
-                <figure>
-                    <div><img loading="lazy" src="/img/app-locked.webp" width="851" height="511" alt="Locked file, the text is hidden until the password is entered"></div>
-                    <figcaption>Lock the note with Ctrl+L when you step away</figcaption>
-                </figure>
-                <figure>
-                    <div><img loading="lazy" src="/img/app-generator.webp" width="560" height="782" alt="Password generator with a list of random passwords"></div>
-                    <figcaption>Generate a password that is hard to guess</figcaption>
-                </figure>
+            <div class="carousel">
+                <div class="slides" role="region" aria-label="Screenshots" tabindex="0">
+                    <figure>
+                        <div><img loading="lazy" src="/img/app-search.webp" width="1096" height="721" alt="Main window with a note and the search panel"></div>
+                        <figcaption>The classic look, with search and replace</figcaption>
+                    </figure>
+                    <figure>
+                        <div><img loading="lazy" src="/img/app-new-password.webp" width="595" height="372" alt="Window for setting a password, with the password confirmation and an optional key file"></div>
+                        <figcaption>Set a password, and a key file if you want one</figcaption>
+                    </figure>
+                    <figure>
+                        <div><img loading="lazy" src="/img/app-enter.webp" width="595" height="270" alt="Window that asks for the password of a note"></div>
+                        <figcaption>Only the right password opens the note</figcaption>
+                    </figure>
+                    <figure>
+                        <div><img loading="lazy" src="/img/app-locked.webp" width="851" height="511" alt="Locked file, the text is hidden until the password is entered"></div>
+                        <figcaption>Lock the note with Ctrl+L when you step away</figcaption>
+                    </figure>
+                    <figure>
+                        <div><img loading="lazy" src="/img/app-generator.webp" width="630" height="890" alt="Password generator with a list of random passwords"></div>
+                        <figcaption>Generate a password that is hard to guess</figcaption>
+                    </figure>
+                    <figure>
+                        <div><img loading="lazy" src="/img/app-passphrase.webp" width="630" height="890" alt="Password generator with a list of passphrases"></div>
+                        <figcaption>Or a passphrase that is easy to remember</figcaption>
+                    </figure>
+                    <figure>
+                        <div><img loading="lazy" src="/img/app-settings-themes.webp" width="980" height="830" alt="Settings of themes, icons and colors"></div>
+                        <figcaption>Choose a theme and a set of icons</figcaption>
+                    </figure>
+                    <figure>
+                        <div><img loading="lazy" src="/img/app-colors.webp" width="668" height="810" alt="Window for selecting a color, with HEX and RGB codes"></div>
+                        <figcaption>Or make a theme of your own</figcaption>
+                    </figure>
+                    <figure>
+                        <div><img loading="lazy" src="/img/app-light.webp" width="1096" height="721" alt="Main window with the light theme"></div>
+                        <figcaption>Dark, light, or your own colors</figcaption>
+                    </figure>
+                    <figure>
+                        <div><img loading="lazy" src="/img/app-settings-interface.webp" width="980" height="830" alt="Settings of the menu, the toolbar and the status bar"></div>
+                        <figcaption>Pick the buttons of the toolbar</figcaption>
+                    </figure>
+                    <figure>
+                        <div><img loading="lazy" src="/img/app-settings-editor.webp" width="980" height="830" alt="Settings of the editor"></div>
+                        <figcaption>Font, tabs and links work the way you like</figcaption>
+                    </figure>
+                    <figure>
+                        <div><img loading="lazy" src="/img/app-settings-security.webp" width="980" height="830" alt="Settings of security"></div>
+                        <figcaption>Lock notes and clear the clipboard automatically</figcaption>
+                    </figure>
+                    <figure>
+                        <div><img loading="lazy" src="/img/app-settings-encryption.webp" width="980" height="830" alt="Settings of encryption"></div>
+                        <figcaption>Encryption is ready to use, with nothing to configure</figcaption>
+                    </figure>
+                    <figure>
+                        <div><img loading="lazy" src="/img/app-settings-general.webp" width="980" height="830" alt="General settings"></div>
+                        <figcaption>Everything else is in one place</figcaption>
+                    </figure>
+                </div>
+                <button class="previous" type="button" aria-label="Previous screenshot" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+                <button class="next" type="button" aria-label="Next screenshot" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+                <div class="dots" hidden></div>
             </div>
         </div>
     </section>
