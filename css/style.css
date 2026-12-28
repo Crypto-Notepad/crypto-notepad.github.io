@@ -335,7 +335,14 @@ figcaption {
 }
 
 .tint {
+    --line: #b9c8e4;
     background: var(--tint);
+}
+
+@media (prefers-color-scheme: dark) {
+    .tint {
+        --line: #35425a;
+    }
 }
 
 .carousel {
@@ -351,6 +358,10 @@ figcaption {
     /* The shadows of the pictures must not be cut */
     margin-block: -24px;
     padding-block: 24px;
+}
+
+.slides:focus-visible {
+    outline-offset: -13px; /* above the dots */
 }
 
 .slides::-webkit-scrollbar {
@@ -401,11 +412,6 @@ figcaption {
 
 .next {
     right: 0;
-}
-
-.carousel button:disabled {
-    opacity: .35;
-    cursor: default;
 }
 
 .previous svg,

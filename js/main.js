@@ -58,39 +58,79 @@
     const startCarousel = (carousel) => {
         const slides = carousel.querySelector('.slides');
         const figures = [...slides.children];
+        const count = figures.length;
         const previous = carousel.querySelector('.previous');
         const next = carousel.querySelector('.next');
         const dots = carousel.querySelector('.dots');
         const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-        let current = 0;
+
+        // It goes around: a copy of the last picture is before the first one, and a copy of the first is after the last
+        const copy = (figure) => {
+            const clone = figure.cloneNode(true);
+            clone.ariaHidden = 'true';
+            return clone;
+        };
+        const all = [copy(figures[count - 1]), ...figures, copy(figures[0])];
+        slides.prepend(all[0]);
+        slides.append(all[count + 1]);
+        let position = 1;
+        let isGoing = false; // to the position selected with a button
         let timer;
 
-        const select = (index) => {
-            current = Math.max(0, Math.min(figures.length - 1, index));
-            previous.disabled = current === 0;
-            next.disabled = current === figures.length - 1;
+        const getStep = () => all[1].offsetLeft - all[0].offsetLeft;
+        const jump = () => slides.scrollTo({ left: position * getStep(), behavior: 'instant' });
+
+        const select = (value) => {
+            position = value;
+            const current = (position - 1 + count) % count;
             [...dots.children].forEach((dot, i) => dot.toggleAttribute('aria-current', i === current));
             // The next pictures are loaded before they are needed
-            figures.slice(current, current + 3).forEach((figure) => { figure.querySelector('img').loading = 'eager'; });
+            all.slice(Math.max(0, position - 1), position + 3).forEach((figure) => { figure.querySelector('img').loading = 'eager'; });
         };
 
-        const go = (index) => {
-            select(index);
-            slides.scrollTo({ left: figures[current].offsetLeft - figures[0].offsetLeft, behavior: smooth ? 'smooth' : 'auto' });
+        // From a copy to the same place at the real picture, nobody sees it
+        const leaveCopy = () => {
+            const shift = position === 0 ? count : position === count + 1 ? -count : 0;
+            if (shift) {
+                slides.scrollTo({ left: slides.scrollLeft + shift * getStep(), behavior: 'instant' });
+                select(position + shift);
+            }
+        };
+
+        const go = (value) => {
+            select(value);
+            isGoing = true;
+            slides.scrollTo({ left: position * getStep(), behavior: smooth ? 'smooth' : 'instant' });
+        };
+
+        const move = (step) => {
+            leaveCopy();
+            go(position + step);
         };
 
         figures.forEach((figure, index) => {
             const dot = document.createElement('button');
             dot.type = 'button';
-            dot.ariaLabel = `${index + 1} of ${figures.length}: ${figure.querySelector('figcaption').textContent}`;
-            dot.addEventListener('click', () => go(index));
+            dot.ariaLabel = `${index + 1} of ${count}: ${figure.querySelector('figcaption').textContent}`;
+            dot.addEventListener('click', () => {
+                leaveCopy();
+                go(index + 1);
+            });
             dots.append(dot);
         });
 
-        const update = () => select(Math.round(slides.scrollLeft / (figures[1].offsetLeft - figures[0].offsetLeft)));
+        const update = () => {
+            // The next click stops the previous scrolling, that is not the end yet
+            if (isGoing && Math.abs(slides.scrollLeft - position * getStep()) > 2) {
+                return;
+            }
+            isGoing = false;
+            select(Math.round(slides.scrollLeft / getStep()));
+            leaveCopy();
+        };
 
-        previous.addEventListener('click', () => go(current - 1));
-        next.addEventListener('click', () => go(current + 1));
+        previous.addEventListener('click', () => move(-1));
+        next.addEventListener('click', () => move(1));
         // After the scrolling, because it passes other pictures on the way to the selected one
         if ('onscrollend' in window) {
             slides.addEventListener('scrollend', update);
@@ -100,20 +140,22 @@
                 timer = setTimeout(update, 150);
             }, { passive: true });
         }
+        ['pointerdown', 'wheel'].forEach((name) => slides.addEventListener(name, () => { isGoing = false; }, { passive: true }));
         slides.addEventListener('keydown', (event) => {
             const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
             if (step) {
                 event.preventDefault();
-                go(current + step);
+                move(step);
             }
         });
         [previous, next, dots].forEach((element) => { element.hidden = false; });
-        previous.disabled = true;
+        // Also shows the first picture at the start
+        new ResizeObserver(jump).observe(slides);
         // Not before the pictures are near, otherwise all of them would be loaded with the page
         new IntersectionObserver((entries, observer) => {
             if (entries.some((entry) => entry.isIntersecting)) {
                 observer.disconnect();
-                select(current);
+                select(position);
             }
         }, { rootMargin: '300px' }).observe(carousel);
     };
