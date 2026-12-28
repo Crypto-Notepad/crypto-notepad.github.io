@@ -506,6 +506,50 @@ pre {
     gap: 0 48px;
 }
 
+.online {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: center;
+    gap: 40px 64px;
+}
+
+.online h2 {
+    margin-bottom: .7em;
+}
+
+.online p,
+.online ul {
+    max-width: 36em;
+    margin-bottom: 20px;
+}
+
+.online ul {
+    padding-left: 1.2em;
+    list-style: disc;
+}
+
+.online li {
+    margin-bottom: 6px;
+}
+
+.online img {
+    width: 300px;
+    justify-self: center;
+    border-radius: 24px;
+    box-shadow: 0 6px 22px rgb(10 30 80 / .22);
+}
+
+.online .button {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: #fff;
+}
+
+.online .button:hover {
+    border-color: var(--fold-shade);
+    background: var(--fold-shade);
+}
+
 .faq {
     border-top: 1px solid var(--line);
 }
@@ -609,6 +653,7 @@ footer li a {
     }
 
     .compare,
+    .online,
     .split {
         grid-template-columns: minmax(0, 1fr);
     }
