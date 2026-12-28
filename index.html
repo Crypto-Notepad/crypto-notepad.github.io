@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Crypto Notepad – simple encrypted notepad for Windows</title>
-    <meta name="description" content="Free and open source notepad for Windows that saves your notes encrypted with a password. AES-256, no installation, no ads.">
+    <meta name="description" content="Free and open source notepad for Windows that saves your notes encrypted with a password. AES-256, no installation, no ads. The same files can be opened on the web.">
     <link rel="canonical" href="https://crypto-notepad.github.io/">
     <link rel="icon" href="/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -21,9 +21,9 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Crypto Notepad window with a note">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="/css/style.css?v=3">
+    <link rel="stylesheet" href="/css/style.css?v=5">
     <script src="/js/device.js?v=3"></script>
-    <script src="/js/main.js?v=3" defer></script>
+    <script src="/js/main.js?v=4" defer></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -49,6 +49,7 @@
             <nav aria-label="Main">
                 <a class="wide" href="#security">Security</a>
                 <a class="wide" href="#features">Features</a>
+                <a class="wide" href="#web">Web</a>
                 <a href="#faq">FAQ</a>
                 <a href="https://github.com/Crypto-Notepad/Crypto-Notepad/wiki/Documentation">Docs</a>
                 <a class="wide" href="https://github.com/Crypto-Notepad/Crypto-Notepad">GitHub</a>
@@ -61,12 +62,12 @@
                 <p>Looks like the classic Windows Notepad, but saves your files encrypted with a password. Free, open source, no installation.</p>
                 <div class="actions for-pc">
                     <a class="button" href="https://github.com/Crypto-Notepad/Crypto-Notepad/releases/latest/download/Crypto.Notepad.zip">Download for Windows</a>
-                    <a class="button quiet" href="https://github.com/Crypto-Notepad/Crypto-Notepad">View on GitHub</a>
+                    <a class="button quiet" href="/web/">Open on the web</a>
                 </div>
                 <div class="actions for-phone">
-                    <a class="button send" href="mailto:?subject=Crypto%20Notepad&amp;body=https%3A%2F%2Fcrypto-notepad.github.io%2F">Send link to your PC</a>
-                    <p class="hint">Crypto Notepad works only on Windows. Send yourself the link and open it on your computer.</p>
-                    <a class="button quiet" href="https://github.com/Crypto-Notepad/Crypto-Notepad">View on GitHub</a>
+                    <a class="button" href="/web/">Open on the web</a>
+                    <a class="button quiet send" href="mailto:?subject=Crypto%20Notepad&amp;body=https%3A%2F%2Fcrypto-notepad.github.io%2F">Send link to your PC</a>
+                    <p class="hint">The web version is in alpha and works right here. The full app is for Windows.</p>
                 </div>
                 <ul class="facts">
                     <li hidden><a id="version" href="https://github.com/Crypto-Notepad/Crypto-Notepad/releases/latest"></a></li>
@@ -163,21 +164,85 @@ Map: https://example.com/cabin</pre>
     <section class="tint">
         <div class="wrap">
             <h2>A closer look</h2>
-            <div class="gallery">
-                <figure>
-                    <div><img loading="lazy" src="/img/app-new-password.webp" width="516" height="330" alt="Window for setting a password, with the password confirmation and an optional key file"></div>
-                    <figcaption>Set a password, and a key file if you want one</figcaption>
-                </figure>
-                <figure>
-                    <div><img loading="lazy" src="/img/app-locked.webp" width="851" height="511" alt="Locked file, the text is hidden until the password is entered"></div>
-                    <figcaption>Lock the note with Ctrl+L when you step away</figcaption>
-                </figure>
-                <figure>
-                    <div><img loading="lazy" src="/img/app-generator.webp" width="560" height="782" alt="Password generator with a list of random passwords"></div>
-                    <figcaption>Generate a password that is hard to guess</figcaption>
-                </figure>
+            <div class="carousel">
+                <div class="slides" role="region" aria-label="Screenshots" tabindex="0">
+                    <figure>
+                        <div><img loading="lazy" src="/img/app-search.webp" width="1096" height="721" alt="Main window with a note and the search panel"></div>
+                        <figcaption>The classic look, with search and replace</figcaption>
+                    </figure>
+                    <figure>
+                        <div><img loading="lazy" src="/img/app-new-password.webp" width="595" height="382" alt="Window for setting a password, with the password confirmation and an optional key file"></div>
+                        <figcaption>Set a password, and a key file if you want one</figcaption>
+                    </figure>
+                    <figure>
+                        <div><img loading="lazy" src="/img/app-enter.webp" width="595" height="280" alt="Window that asks for the password of a note"></div>
+                        <figcaption>Only the right password opens the note</figcaption>
+                    </figure>
+                    <figure>
+                        <div><img loading="lazy" src="/img/app-locked.webp" width="851" height="511" alt="Locked file, the text is hidden until the password is entered"></div>
+                        <figcaption>Lock the note with Ctrl+L when you step away</figcaption>
+                    </figure>
+                    <figure>
+                        <div><img loading="lazy" src="/img/app-generator.webp" width="630" height="890" alt="Password generator with a list of random passwords"></div>
+                        <figcaption>Generate a password that is hard to guess</figcaption>
+                    </figure>
+                    <figure>
+                        <div><img loading="lazy" src="/img/app-passphrase.webp" width="630" height="890" alt="Password generator with a list of passphrases"></div>
+                        <figcaption>Or a passphrase that is easy to remember</figcaption>
+                    </figure>
+                    <figure>
+                        <div><img loading="lazy" src="/img/app-settings-themes.webp" width="980" height="830" alt="Settings of themes, icons and colors"></div>
+                        <figcaption>Choose a theme and a set of icons</figcaption>
+                    </figure>
+                    <figure>
+                        <div><img loading="lazy" src="/img/app-colors.webp" width="668" height="810" alt="Window for selecting a color, with HEX and RGB codes"></div>
+                        <figcaption>Or make a theme of your own</figcaption>
+                    </figure>
+                    <figure>
+                        <div><img loading="lazy" src="/img/app-light.webp" width="1096" height="721" alt="Main window with the light theme"></div>
+                        <figcaption>Dark, light, or your own colors</figcaption>
+                    </figure>
+                    <figure>
+                        <div><img loading="lazy" src="/img/app-settings-interface.webp" width="980" height="830" alt="Settings of the menu, the toolbar and the status bar"></div>
+                        <figcaption>Pick the buttons of the toolbar</figcaption>
+                    </figure>
+                    <figure>
+                        <div><img loading="lazy" src="/img/app-settings-editor.webp" width="980" height="830" alt="Settings of the editor"></div>
+                        <figcaption>Font, tabs and links work the way you like</figcaption>
+                    </figure>
+                    <figure>
+                        <div><img loading="lazy" src="/img/app-settings-security.webp" width="980" height="830" alt="Settings of security"></div>
+                        <figcaption>Lock notes and clear the clipboard automatically</figcaption>
+                    </figure>
+                    <figure>
+                        <div><img loading="lazy" src="/img/app-settings-encryption.webp" width="980" height="830" alt="Settings of encryption"></div>
+                        <figcaption>Encryption is ready to use, with nothing to configure</figcaption>
+                    </figure>
+                    <figure>
+                        <div><img loading="lazy" src="/img/app-settings-general.webp" width="980" height="830" alt="General settings"></div>
+                        <figcaption>Everything else is in one place</figcaption>
+                    </figure>
+                </div>
+                <button class="previous" type="button" aria-label="Previous screenshot" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+                <button class="next" type="button" aria-label="Next screenshot" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+                <div class="dots" hidden></div>
             </div>
         </div>
+    </section>
+
+    <section id="web" class="wrap online">
+        <div>
+            <h2>Now also on the web</h2>
+            <p>Open and save the same encrypted files in a browser, on any device. There is nothing to install and no account.</p>
+            <ul>
+                <li>Your notes and passwords never leave the browser: the page can't send them anywhere.</li>
+                <li>After the first visit it works offline too.</li>
+                <li>You can keep it as one HTML file and open it from the disk.</li>
+            </ul>
+            <p>It is an alpha version, so keep copies of important notes. The code is open and has <a href="https://github.com/Crypto-Notepad/web">its own page on GitHub</a>.</p>
+            <a class="button" href="/web/">Open on the web</a>
+        </div>
+        <img loading="lazy" src="/img/web-phone.webp" width="786" height="1400" alt="Encrypted note opened in a browser on a phone">
     </section>
 
     <section id="faq" class="wrap split">
@@ -197,7 +262,11 @@ Map: https://example.com/cabin</pre>
             </details>
             <details>
                 <summary>What do I need to run it?</summary>
-                <p>Windows 7 SP1 or later and .NET Framework 4.8, which is already included in Windows 11 and in recent versions of Windows 10. Unzip the archive to any folder and run <b>Crypto Notepad.exe</b>. There is no version for macOS, Linux or phones.</p>
+                <p>Windows 7 SP1 or later and .NET Framework 4.8, which is already included in Windows 11 and in recent versions of Windows 10. Unzip the archive to any folder and run <b>Crypto Notepad.exe</b>.</p>
+            </details>
+            <details>
+                <summary>Can I open my notes on another device?</summary>
+                <p>Yes, in a browser: the <a href="/web/">web version</a> opens and saves the same files. It is an alpha version, so it has only the main functions. If a note was saved by an app older than 2.0.0, open and save it in the latest Windows app first.</p>
             </details>
             <details>
                 <summary>Can I add pictures or format the text?</summary>
@@ -213,7 +282,7 @@ Map: https://example.com/cabin</pre>
                 <a class="button" href="https://github.com/Crypto-Notepad/Crypto-Notepad/releases/latest/download/Crypto.Notepad.zip">Download for Windows</a>
             </div>
             <div class="actions for-phone">
-                <a class="button send" href="mailto:?subject=Crypto%20Notepad&amp;body=https%3A%2F%2Fcrypto-notepad.github.io%2F">Send link to your PC</a>
+                <a class="button" href="/web/">Open on the web</a>
             </div>
         </div>
     </section>

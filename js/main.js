@@ -54,6 +54,72 @@
     // The details are optional, so the page just doesn't show them if GitHub is not available
     loadRelease().catch(() => {});
 
+    // Without the script the pictures can still be scrolled
+    const startCarousel = (carousel) => {
+        const slides = carousel.querySelector('.slides');
+        const figures = [...slides.children];
+        const previous = carousel.querySelector('.previous');
+        const next = carousel.querySelector('.next');
+        const dots = carousel.querySelector('.dots');
+        const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let current = 0;
+        let timer;
+
+        const select = (index) => {
+            current = Math.max(0, Math.min(figures.length - 1, index));
+            previous.disabled = current === 0;
+            next.disabled = current === figures.length - 1;
+            [...dots.children].forEach((dot, i) => dot.toggleAttribute('aria-current', i === current));
+            // The next pictures are loaded before they are needed
+            figures.slice(current, current + 3).forEach((figure) => { figure.querySelector('img').loading = 'eager'; });
+        };
+
+        const go = (index) => {
+            select(index);
+            slides.scrollTo({ left: figures[current].offsetLeft - figures[0].offsetLeft, behavior: smooth ? 'smooth' : 'auto' });
+        };
+
+        figures.forEach((figure, index) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.ariaLabel = `${index + 1} of ${figures.length}: ${figure.querySelector('figcaption').textContent}`;
+            dot.addEventListener('click', () => go(index));
+            dots.append(dot);
+        });
+
+        const update = () => select(Math.round(slides.scrollLeft / (figures[1].offsetLeft - figures[0].offsetLeft)));
+
+        previous.addEventListener('click', () => go(current - 1));
+        next.addEventListener('click', () => go(current + 1));
+        // After the scrolling, because it passes other pictures on the way to the selected one
+        if ('onscrollend' in window) {
+            slides.addEventListener('scrollend', update);
+        } else {
+            slides.addEventListener('scroll', () => {
+                clearTimeout(timer);
+                timer = setTimeout(update, 150);
+            }, { passive: true });
+        }
+        slides.addEventListener('keydown', (event) => {
+            const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+            if (step) {
+                event.preventDefault();
+                go(current + step);
+            }
+        });
+        [previous, next, dots].forEach((element) => { element.hidden = false; });
+        previous.disabled = true;
+        // Not before the pictures are near, otherwise all of them would be loaded with the page
+        new IntersectionObserver((entries, observer) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+                observer.disconnect();
+                select(current);
+            }
+        }, { rootMargin: '300px' }).observe(carousel);
+    };
+
+    document.querySelectorAll('.carousel').forEach(startCarousel);
+
     // Without this function the buttons open a new email with the link
     if (navigator.share) {
         document.querySelectorAll('.send').forEach((button) => {
