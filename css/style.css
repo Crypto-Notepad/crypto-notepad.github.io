@@ -335,7 +335,14 @@ figcaption {
 }
 
 .tint {
+    --line: #b9c8e4;
     background: var(--tint);
+}
+
+@media (prefers-color-scheme: dark) {
+    .tint {
+        --line: #35425a;
+    }
 }
 
 .carousel {
