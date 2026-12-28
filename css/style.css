@@ -360,6 +360,10 @@ figcaption {
     padding-block: 24px;
 }
 
+.slides:focus-visible {
+    outline-offset: -13px; /* above the dots */
+}
+
 .slides::-webkit-scrollbar {
     display: none;
 }
@@ -408,11 +412,6 @@ figcaption {
 
 .next {
     right: 0;
-}
-
-.carousel button:disabled {
-    opacity: .35;
-    cursor: default;
 }
 
 .previous svg,
