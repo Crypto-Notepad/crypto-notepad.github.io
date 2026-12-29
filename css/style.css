@@ -187,6 +187,7 @@ section {
 }
 
 .brand img {
+    flex: none;
     padding: 3px;
     border-radius: 7px;
     background: #fff;
@@ -234,11 +235,14 @@ nav a:hover {
 }
 
 .for-phone,
-.phone .for-pc {
+.for-other-os,
+.phone .for-windows,
+.other-os .for-windows {
     display: none;
 }
 
-.phone .for-phone {
+.phone .for-phone,
+.other-os .for-other-os {
     display: flex;
 }
 
@@ -272,6 +276,28 @@ nav a:hover {
     background: rgb(255 255 255 / .12);
 }
 
+.button.primary {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: #fff;
+}
+
+.button.primary:hover {
+    border-color: var(--fold-shade);
+    background: var(--fold-shade);
+}
+
+.lead {
+    margin: -1em 0 2.2em;
+    max-width: 42em;
+    color: var(--soft);
+    font-size: 1.08rem;
+}
+
+.dark .lead {
+    color: #c8d3ea;
+}
+
 .hint {
     flex-basis: 100%;
     font-size: .95rem;
@@ -282,7 +308,8 @@ nav a:hover {
     flex-wrap: wrap;
     gap: 4px 22px;
     min-height: 1.6em;
-    margin-top: 22px;
+    margin-top: 18px;
+    color: var(--soft);
     font-size: .95rem;
 }
 
@@ -512,6 +539,10 @@ pre {
     gap: 0 48px;
 }
 
+.windows-intro {
+    margin-bottom: clamp(40px, 5vw, 56px);
+}
+
 .online {
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
@@ -519,23 +550,32 @@ pre {
     gap: 40px 64px;
 }
 
+.windows-intro h2,
 .online h2 {
     margin-bottom: .7em;
 }
 
+.windows-intro p,
+.windows-intro ul:not(.facts),
 .online p,
 .online ul {
-    max-width: 36em;
+    max-width: 38em;
     margin-bottom: 20px;
 }
 
+.windows-intro ul:not(.facts),
 .online ul {
     padding-left: 1.2em;
     list-style: disc;
 }
 
+.windows-intro ul:not(.facts) li,
 .online li {
     margin-bottom: 6px;
+}
+
+.windows-intro .actions {
+    margin-top: 24px;
 }
 
 .online img {
@@ -543,17 +583,6 @@ pre {
     justify-self: center;
     border-radius: 24px;
     box-shadow: 0 6px 22px rgb(10 30 80 / .22);
-}
-
-.online .button {
-    border-color: var(--blue);
-    background: var(--blue);
-    color: #fff;
-}
-
-.online .button:hover {
-    border-color: var(--fold-shade);
-    background: var(--fold-shade);
 }
 
 .faq {
