@@ -298,11 +298,6 @@ nav a:hover {
     color: #c8d3ea;
 }
 
-.hint {
-    flex-basis: 100%;
-    font-size: .95rem;
-}
-
 .facts {
     display: flex;
     flex-wrap: wrap;
@@ -726,6 +721,14 @@ footer li a {
 
     .button {
         width: 100%;
+    }
+
+    .facts {
+        justify-content: center;
+    }
+
+    .windows-intro {
+        margin-bottom: 24px;
     }
 
     .features,
