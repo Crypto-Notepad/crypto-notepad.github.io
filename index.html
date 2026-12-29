@@ -4,8 +4,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Crypto Notepad – simple encrypted notepad for Windows</title>
-    <meta name="description" content="Free and open source notepad for Windows that saves your notes encrypted with a password. AES-256, no installation, no ads. The same files can be opened on the web.">
+    <title>Crypto Notepad – simple encrypted notepad for Windows and the web</title>
+    <meta name="description" content="Free and open source notepad that saves your notes encrypted with a password. For Windows and in any browser. AES-256, no ads, no account.">
     <link rel="canonical" href="https://crypto-notepad.github.io/">
     <link rel="icon" href="/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -13,7 +13,7 @@
     <meta name="theme-color" content="#143f91" media="(prefers-color-scheme: dark)">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Crypto Notepad">
-    <meta property="og:title" content="Crypto Notepad – simple encrypted notepad for Windows">
+    <meta property="og:title" content="Crypto Notepad – simple encrypted notepad for Windows and the web">
     <meta property="og:description" content="Looks like the classic Windows Notepad, but saves your files encrypted with a password. Free and open source.">
     <meta property="og:url" content="https://crypto-notepad.github.io/">
     <meta property="og:image" content="https://crypto-notepad.github.io/img/social.jpg">
@@ -29,11 +29,11 @@
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "Crypto Notepad",
-        "description": "Simple notepad for Windows that saves files encrypted with a password.",
+        "description": "Simple notepad that saves files encrypted with a password, for Windows and in any browser.",
         "url": "https://crypto-notepad.github.io/",
         "image": "https://crypto-notepad.github.io/img/app_icon.png",
         "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Windows 7 SP1 or later",
+        "operatingSystem": "Windows 7 SP1 or later, any modern browser",
         "license": "https://github.com/Crypto-Notepad/Crypto-Notepad/blob/main/LICENSE",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
     }
@@ -67,7 +67,7 @@
                 <div class="actions for-phone">
                     <a class="button" href="/web/">Open on the web</a>
                     <a class="button quiet send" href="mailto:?subject=Crypto%20Notepad&amp;body=https%3A%2F%2Fcrypto-notepad.github.io%2F">Send link to your PC</a>
-                    <p class="hint">The web version works right here, with the same files. The full app is for Windows.</p>
+                    <p class="hint">Works right here in your browser. There is also an app for Windows.</p>
                 </div>
                 <ul class="facts">
                     <li hidden><a id="version" href="https://github.com/Crypto-Notepad/Crypto-Notepad/releases/latest"></a></li>
@@ -232,15 +232,17 @@ Map: https://example.com/cabin</pre>
 
     <section id="web" class="wrap online">
         <div>
-            <h2>Now also on the web</h2>
-            <p>Open and save the same encrypted files in a browser, on any device. There is nothing to install and no account.</p>
+            <h2>Crypto Notepad in your browser</h2>
+            <p>A complete encrypted notepad for any device: a computer, a tablet or a phone. No installation, no account.</p>
             <ul>
-                <li>Your notes and passwords never leave the browser: the page can't send them anywhere.</li>
-                <li>Search, password generator, themes and auto lock, as in the Windows app.</li>
-                <li>After the first visit it works offline too, and can be installed.</li>
-                <li>You can keep it as one HTML file, or publish your own copy: see <a href="https://github.com/Crypto-Notepad/web/wiki/Ways-to-use-the-app">all ways to use it</a>.</li>
+                <li>Strong encryption with a password and an optional key file.</li>
+                <li>Password generator, search and replace, auto lock, your own themes.</li>
+                <li>Works offline, and can be installed as an app.</li>
+                <li>Restores unsaved changes if the page was closed.</li>
+                <li>Your notes and passwords never leave your device.</li>
+                <li>Opens the same files as the app for Windows.</li>
             </ul>
-            <p>The code is open and has <a href="https://github.com/Crypto-Notepad/web">its own page on GitHub</a>.</p>
+            <p>Use the website, one HTML file or your own copy: see <a href="https://github.com/Crypto-Notepad/web/wiki/Ways-to-use-the-app">all ways to use it</a>. The code is on <a href="https://github.com/Crypto-Notepad/web">GitHub</a>.</p>
             <a class="button" href="/web/">Open on the web</a>
         </div>
         <img loading="lazy" src="/img/web-phone.webp?v=5" width="786" height="1400" alt="Encrypted note opened in a browser on a phone">
@@ -252,7 +254,7 @@ Map: https://example.com/cabin</pre>
             <div class="faq">
                 <details>
                     <summary>Where are my notes stored?</summary>
-                    <p>Only on your computer, in the files you save. There is no account and no cloud, and the app uses the internet only for its own updates. If you keep your notes in Dropbox or OneDrive, they get there already encrypted.</p>
+                    <p>Only on your device, in the files you save. There is no account and no cloud, and the app uses the internet only for its own updates. If you keep your notes in Dropbox or OneDrive, they get there already encrypted.</p>
                 </details>
                 <details>
                     <summary>What if I forget my password?</summary>
@@ -268,7 +270,7 @@ Map: https://example.com/cabin</pre>
                 </details>
                 <details>
                     <summary>Can I open my notes on another device?</summary>
-                    <p>Yes, in a browser: the <a href="/web/">web version</a> opens and saves the same files. Notes from old versions of the app can be opened too.</p>
+                    <p>Yes. Crypto Notepad works <a href="/web/">in a browser</a> on any device and opens the same files, also the ones from old versions.</p>
                 </details>
                 <details>
                     <summary>Can I add pictures or format the text?</summary>
@@ -292,7 +294,7 @@ Map: https://example.com/cabin</pre>
 
     <footer>
         <div class="wrap">
-            <p>Crypto Notepad is free. If you like it, you can <a href="https://github.com/Crypto-Notepad/Crypto-Notepad/wiki/Support-the-project">donate</a> or <a href="https://github.com/Crypto-Notepad/Crypto-Notepad/blob/master/CONTRIBUTING.md">help with the code</a>.</p>
+            <p>Crypto Notepad is free. If you like it, you can <a href="https://github.com/Crypto-Notepad/Crypto-Notepad/wiki/Support-the-project">donate</a> or <a href="https://github.com/Crypto-Notepad/Crypto-Notepad/blob/main/CONTRIBUTING.md">help with the code</a>.</p>
             <ul>
                 <li><a href="https://github.com/Crypto-Notepad/Crypto-Notepad/wiki/Release-Notes">Release notes</a></li>
                 <li><a href="https://github.com/Crypto-Notepad/Crypto-Notepad/issues">Report a problem</a></li>
