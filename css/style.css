@@ -613,6 +613,7 @@ footer {
 footer ul {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 0 28px;
     margin-top: 10px;
 }
