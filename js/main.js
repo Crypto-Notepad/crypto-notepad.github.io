@@ -1,5 +1,4 @@
 (() => {
-    const siteUrl = 'https://crypto-notepad.github.io/';
     const cacheKey = 'crypto-notepad-release';
     const cacheTime = 60 * 60 * 1000;
 
@@ -161,14 +160,4 @@
     };
 
     document.querySelectorAll('.carousel').forEach(startCarousel);
-
-    // Without this function the buttons open a new email with the link
-    if (navigator.share) {
-        document.querySelectorAll('.send').forEach((button) => {
-            button.addEventListener('click', (event) => {
-                event.preventDefault();
-                navigator.share({ title: 'Crypto Notepad', url: siteUrl }).catch(() => {});
-            });
-        });
-    }
 })();

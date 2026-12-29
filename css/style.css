@@ -234,14 +234,11 @@ nav a:hover {
     margin-top: 28px;
 }
 
-.for-phone,
 .for-other-os,
-.phone .for-windows,
 .other-os .for-windows {
     display: none;
 }
 
-.phone .for-phone,
 .other-os .for-other-os {
     display: flex;
 }
@@ -534,50 +531,31 @@ pre {
     gap: 0 48px;
 }
 
-.windows-intro {
+.app-intro {
     margin-bottom: clamp(40px, 5vw, 56px);
 }
 
-.online {
-    display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    align-items: center;
-    gap: 40px 64px;
-}
-
-.windows-intro h2,
-.online h2 {
+.app-intro h2 {
     margin-bottom: .7em;
 }
 
-.windows-intro p,
-.windows-intro ul:not(.facts),
-.online p,
-.online ul {
+.app-intro p,
+.app-intro ul:not(.facts) {
     max-width: 38em;
     margin-bottom: 20px;
 }
 
-.windows-intro ul:not(.facts),
-.online ul {
+.app-intro ul:not(.facts) {
     padding-left: 1.2em;
     list-style: disc;
 }
 
-.windows-intro ul:not(.facts) li,
-.online li {
+.app-intro ul:not(.facts) li {
     margin-bottom: 6px;
 }
 
-.windows-intro .actions {
+.app-intro .actions {
     margin-top: 24px;
-}
-
-.online img {
-    width: 300px;
-    justify-self: center;
-    border-radius: 24px;
-    box-shadow: 0 6px 22px rgb(10 30 80 / .22);
 }
 
 .faq {
@@ -683,7 +661,6 @@ footer li a {
     }
 
     .compare,
-    .online,
     .split {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -727,7 +704,7 @@ footer li a {
         justify-content: center;
     }
 
-    .windows-intro {
+    .app-intro {
         margin-bottom: 24px;
     }
 
