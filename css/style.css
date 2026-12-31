@@ -558,6 +558,46 @@ pre {
     margin-top: 24px;
 }
 
+/* The text and the pictures are side by side, and change places in the next section */
+@media (min-width: 961px) {
+    #windows .wrap,
+    #web {
+        display: grid;
+        grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+        align-items: center;
+        gap: 64px;
+    }
+
+    #web {
+        grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+    }
+
+    #web .app-intro {
+        order: 1;
+    }
+
+    .app-intro {
+        margin-bottom: 0;
+    }
+
+    .slides div {
+        height: 440px;
+    }
+
+    .slides img {
+        max-height: 440px;
+    }
+
+    /* There is no place next to the pictures, so the arrows are next to the dots */
+    .carousel .previous,
+    .carousel .next {
+        top: auto;
+        bottom: -10px;
+        background: none;
+        box-shadow: none;
+    }
+}
+
 .faq {
     border-top: 1px solid var(--line);
 }
